@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="Byte Club — Computing done differently. Free GCSE and A Level Computer Science revision, interactive challenges, coding practice and exam resources. Creating Future Ready Students." name="description"/>
+<meta content="#171d3a" name="theme-color"/>
+<link href="assets/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="styles.css" rel="stylesheet"/>
+<title>Byte Break · Byte Blaster | Byte Club</title>
+</head>
+<body data-page="game">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="banner-wrap">
+<img alt="Byte Club: circuit-board illustration, microchip, binary code and Computing done differently" class="banner-img" height="450" src="assets/byte-club-tech.svg" width="1600"/>
+
+</div>
+</header>
+<nav aria-label="Main navigation" class="site-nav">
+<div class="nav-inner">
+<a aria-label="Byte Club home" class="nav-brand" href="index.html">
+<img alt="" height="26" src="assets/byte-buddy.svg" width="26"/><span>BYTE CLUB</span>
+</a>
+<div class="nav-links">
+<a class="nav-link" href="index.html">Home</a>
+<a class="nav-link" href="gcse.html">GCSE</a>
+<a class="nav-link" href="a-level.html">A Level</a>
+<a aria-label="Byte Blog" class="nav-link" href="byte-blog.html"><span class="blog-byte">Byte </span>Blog</a>
+<a aria-current="page" class="nav-link nav-play" href="byte-break.html"><span aria-hidden="true" class="nav-play-glyph">✦</span> Byte Break</a>
+</div>
+</div>
+</nav>
+<main class="container arcade-page" id="main">
+<div class="breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">/</span> Byte Break</div>
+<section aria-labelledby="arcade-title" class="arcade-intro">
+<div><p class="overline">TAKE A BYTE BREAK / ARCADE</p><h1 id="arcade-title">Byte Blaster<span class="period">.</span></h1><p>One minute of old-school arcade action. You're the cyan Byte Club buddy. Clear the bugs, dodge their shots and beat your personal best.</p></div>
+<div aria-label="Game details" class="arcade-docket"><div><strong>60</strong><span>SECONDS</span></div><div><strong>03</strong><span>LIVES</span></div><div><strong>∞</strong><span>REPLAYS</span></div></div>
+</section>
+<section aria-label="Byte Blaster game" class="game-layout">
+<div class="game-shell">
+<div class="game-bar"><div class="game-bar-label"><span class="preview-led"></span> BYTE BLASTER.EXE</div><div class="game-scores"><span>SCORE <strong id="game-score">000000</strong></span><span>BEST <strong id="game-best">000000</strong></span></div></div>
+<div class="game-frame"><canvas aria-label="Byte Blaster arcade game. Use the arrow keys to move and Space to fire, or the on-screen buttons below." height="460" id="byte-game" role="img" width="760">Your browser does not support the canvas required for Byte Blaster.</canvas>
+<div class="game-overlay" id="game-overlay"><div class="overlay-inner"><img alt="Byte Club pixel character" height="54" src="assets/byte-buddy.svg" width="54"/><h2 id="game-overlay-title">Ready, player one?</h2><p id="game-overlay-text">Blast the bugs. Dodge their shots. Keep your Byte buddy in the game for 60 seconds.</p><button class="game-start" id="game-start" type="button">START GAME ↗</button></div></div>
+</div>
+<div class="game-lower"><div class="game-lower-stats"><span>TIME <strong id="game-time">01:00</strong></span><span>LIVES <strong id="game-lives">♥ ♥ ♥</strong></span><span id="game-state" role="status">READY</span></div><button class="game-pause" disabled="" id="game-pause" type="button">Pause</button></div>
+<div aria-label="Touch controls" class="game-touch"><div class="touch-move"><button aria-label="Move left" data-control="left" type="button">◀</button><button aria-label="Move right" data-control="right" type="button">▶</button></div><button class="touch-fire" data-control="fire" type="button">FIRE ●</button></div>
+</div>
+<aside class="game-instructions"><div class="game-instructions-head">HOW TO PLAY <span>001 / 003</span></div>
+<h2>A proper little<br/>arcade break.</h2>
+<p>Move your Byte buddy along the bottom of the screen and zap the falling bugs. A bug that gets past you costs a life.</p>
+<div class="keys-list"><div><kbd>←</kbd> <kbd>→</kbd><span>MOVE</span></div><div><kbd>SPACE</kbd><span>FIRE</span></div><div><kbd>P</kbd><span>PAUSE</span></div></div>
+<p class="game-tip">On a phone or tablet, use the big buttons under the game. Your best score is saved on this device only.</p>
+<div class="game-back"><a href="gcse.html">Back to GCSE revision ↗</a><a href="a-level.html">Back to A Level revision ↗</a></div>
+</aside>
+</section>
+</main>
+<footer class="site-footer"><div class="container footer-inner">
+<p><strong>Byte Club</strong> <span class="footer-sep">/</span> Small bytes. Big brainpower.</p>
+<p>Made by a real teacher. Powered by curiosity.</p>
+</div></footer>
+
+
+<script defer="" src="site.js"></script>
+<script defer="" src="game.js"></script>
+</body>
+</html>
