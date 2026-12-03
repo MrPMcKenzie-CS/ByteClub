@@ -526,3 +526,6 @@ kbd{border:1px solid #c6c7cc;border-bottom:3px solid #b5b7c1;border-radius:4px;b
 /* Version 11: neutral Byte Club branding and portrait-free responsive banner */
 .banner-img{display:block;width:100%;height:auto;max-height:none;object-fit:contain;background:#151b36}
 @media(max-width:600px){.banner-img{height:auto;min-height:130px;object-fit:contain}.banner-wrap{overflow:hidden}}
+
+/* Daily Byte homepage invitation */
+.daily-promo{display:flex;align-items:center;justify-content:space-between;gap:24px;background:#eaf8fb;border-left:5px solid #1abccd;padding:30px 32px;margin:35px 0}.daily-promo h2{font-size:clamp(1.6rem,3vw,2.4rem);margin:8px 0}.daily-promo h2 em{color:#16899b}.daily-promo p:not(.overline){max-width:650px;line-height:1.6}.daily-promo .action-link{flex-shrink:0}@media(max-width:800px){.daily-promo{flex-direction:column;align-items:start}.site-nav .nav-links{flex-wrap:wrap}}
