@@ -26,7 +26,8 @@ create table if not exists public.byteclub_progress_events (
     (kind='question' and source in
       ('gcse-quiz','ocr-quiz','aqa-quiz','a-level-bank','a-level-check','daily-byte')) or
     (kind='coding' and source='python-lab') or
-    (kind='written' and source='exam-practice' and correct=0)
+    (kind='written' and source='exam-practice' and correct=0) or
+    (kind='completed' and source='unit-complete')
   ),
   constraint byteclub_event_result check (correct in (0,1)),
   constraint byteclub_event_date check (at >= '2025-01-01'::timestamptz)
