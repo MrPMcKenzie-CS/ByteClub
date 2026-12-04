@@ -173,6 +173,7 @@
     content.querySelectorAll('[data-answer]').forEach(b=>b.addEventListener('click',()=>{
       if(ui.quizAnswered)return;ui.quizAnswered=true;
       const i=Number(b.dataset.answer),correct=i===q[2];if(correct)ui.quizScore++;
+      window.ByteProgress?.record({course:"GCSE Edexcel",topicId:String(u.id),kind:"question",correct,source:"gcse-quiz"});
       content.querySelectorAll('[data-answer]').forEach(el=>{el.disabled=true;const k=Number(el.dataset.answer);if(k===q[2])el.classList.add('good');else if(k===i)el.classList.add('bad');});
       const fb=content.querySelector('.gcse-answer-feedback');fb.hidden=false;fb.innerHTML=`<strong>${correct?'Correct — nice one.':'Not quite — here’s why.'}</strong><p>${esc(q[3])}</p>`;
       content.querySelector('#quiz-continue').hidden=false;
