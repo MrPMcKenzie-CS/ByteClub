@@ -43,6 +43,7 @@
     if(t.score!==null&&t.recentQuestions>=2&&t.score<65)return ["Check again","is-focus"];
     if(t.level==="need")return ["Needs practice","is-focus"];
     if(t.due)return ["Ready to revisit","is-focus"];
+    if(t.completed)return ["Self-marked complete","is-good"];
     if(t.questions>=3&&t.score>=80)return ["Good progress","is-good"];
     if(t.events>0)return ["Practised",""];
     return ["Not started",""];
@@ -89,7 +90,7 @@
       const topic=progress.topics(selected).find(t=>t[0]===event.topicId);
       const row=tag("div","","mybyte-log"),left=document.createElement("div");
       const name=topic?topic[1]:"Mixed-topic practice";
-      const description=event.kind==="coding"?(event.correct?"Passed Python test cases":"Practised Python debugging"):event.kind==="written"?"Reviewed a written answer":(event.correct?"Correct answer":"Question to revisit");
+      const description=event.kind==="completed"?(event.correct?"Marked topic complete":"Reopened topic for revision"):event.kind==="coding"?(event.correct?"Passed Python test cases":"Practised Python debugging"):event.kind==="written"?"Reviewed a written answer":(event.correct?"Correct answer":"Question to revisit");
       left.append(tag("strong",name),tag("span",description+" · "+(event.source==="daily-byte"?"Daily Byte":event.source==="python-lab"?"Python Lab":"Topic practice")));
       const time=document.createElement("time");time.dateTime=new Date(event.at).toISOString();time.textContent=progress.dateLabel(event.at);
       row.append(left,time);list.append(row);
