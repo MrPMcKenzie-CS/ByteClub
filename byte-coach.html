@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en-GB">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Byte Coach: a guided GCSE and A Level Computer Science revision tutor.">
+<link href="assets/favicon.svg" rel="icon" type="image/svg+xml"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="byte-coach.css">
+<title>Byte Coach | Byte Club</title></head>
+<body data-page="coach">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="banner-wrap"><img class="banner-img" alt="Byte Club: circuit-board illustration and Computing done differently" src="assets/byte-club-tech.svg" width="1600" height="450"></div></header>
+<nav class="site-nav" aria-label="Main navigation"><div class="nav-inner">
+<a class="nav-brand" href="index.html"><img src="assets/byte-buddy.svg" alt="" width="26" height="26"><span>BYTE CLUB</span></a>
+<div class="nav-links"><a class="nav-link" href="index.html">Home</a><a class="nav-link" href="gcse.html">GCSE</a><a class="nav-link" href="a-level.html">A Level</a><a class="nav-link" href="byte-blog.html">Byte Blog</a><a class="nav-link" href="daily-byte.html">Daily Byte</a><a class="nav-link" href="byte-break.html">Byte Break</a><a aria-current="page" class="nav-link" href="byte-coach.html">Byte Coach</a></div>
+</div></nav>
+<main class="container coach-page" id="main">
+<div class="breadcrumb"><a href="index.html">Home</a> / Byte Coach</div>
+<div class="coach-intro"><p class="overline">AI REVISION / LEARN BY THINKING</p><h1>Meet <em>Byte Coach.</em></h1>
+<p>Ask about algorithms, Python, networks, data and more. Get hints, worked examples, quick questions and debugging guidance — without handing over your thinking.</p></div>
+<div class="coach-layout">
+<section class="coach-panel" aria-label="Byte Coach chat">
+<div class="coach-toolbar"><label for="coach-course">Your course</label><select id="coach-course"><option>GCSE Edexcel</option><option>GCSE OCR</option><option>GCSE AQA</option><option>OCR A Level</option></select>
+<label for="coach-mode">How can I help?</label><select id="coach-mode"><option>Explain</option><option>Give a hint</option><option>Quiz me</option><option>Debug my code</option></select></div>
+<div id="coach-messages" class="coach-messages" role="log" aria-live="polite" aria-relevant="additions text">
+<div class="coach-message coach-assistant">Hello! I'm Byte Coach. Choose your course and ask a Computing question. I can explain a topic, give hints or help you debug code.</div></div>
+<form id="coach-form">
+<label for="coach-input">Your Computing question</label><textarea id="coach-input" rows="3" maxlength="1600" placeholder="e.g. Why does binary search require sorted data?" required></textarea>
+<div class="coach-security"><div id="coach-turnstile"></div><p id="coach-setup" class="coach-setup" hidden></p></div>
+<div class="coach-controls"><span id="coach-status" role="status">Questions are sent to an AI service. Please do not include names or personal information.</span><button type="submit" id="coach-send">Ask Byte Coach →</button></div></form>
+</section>
+<aside class="coach-side"><h2>Make it your own</h2><p>Choose a prompt to try:</p>
+<button type="button" data-coach-prompt="Explain binary search with a worked example and then quiz me.">Explain binary search</button>
+<button type="button" data-coach-prompt="Test me on logic gates, one question at a time.">Quiz me on logic gates</button>
+<button type="button" data-coach-prompt="Help me understand how Python FOR loops work, with a small example.">Practise Python loops</button>
+<h3>Using AI responsibly</h3><p>AI can make mistakes. Verify answers against your revision notes and specification. Never paste passwords, personal details or identifiable coursework.</p>
+<p>Byte Coach is a study helper, not an examiner or a replacement for your teacher.</p>
+<button type="button" id="coach-clear" class="coach-clear">Start a new chat</button></aside>
+</div>
+</main><footer class="site-footer"><div class="container footer-inner"><p><strong>Byte Club</strong> / Small bytes. Big brainpower.</p><p>Made by a real teacher. Powered by curiosity.</p></div></footer>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+<script defer src="byte-coach-config.js"></script><script defer src="byte-coach.js"></script>
+</body></html>
