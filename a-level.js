@@ -18,7 +18,7 @@ panel.innerHTML=`<span class="exam-pill teal">Paper ${d.paper} · OCR ${esc(d.sp
 <label class="al-done"><input id="al-complete" type="checkbox" ${completed[i]?'checked':''}> Mark this unit as practised</label>`;
 panel.querySelector('#al-save-work').onclick=()=>{try{localStorage.setItem('byte-alevel-work-'+i,panel.querySelector('#al-work').value)}catch{};panel.querySelector('#al-save-work').textContent='Saved ✓'};
 panel.querySelectorAll('[data-answer]').forEach(b=>b.onclick=()=>{let a=+b.dataset.answer;if(answers[i]===undefined)window.ByteProgress?.record({course:'OCR A Level',topicId:String(i),kind:'question',correct:a===d.correct,source:'a-level-check'});answers[i]=a;save();panel.querySelector('#al-answer').textContent=feedback(d,a);panel.querySelectorAll('[data-answer]').forEach(x=>{x.classList.toggle('right',+x.dataset.answer===d.correct);x.classList.toggle('wrong',+x.dataset.answer===a&&a!==d.correct)})});
-panel.querySelector('#al-complete').onchange=e=>{completed[i]=e.target.checked;save();menu(i)};
+panel.querySelector('#al-complete').onchange=e=>{completed[i]=e.target.checked;window.ByteProgress?.record({course:'OCR A Level',topicId:String(i),kind:'completed',correct:e.target.checked,source:'unit-complete'});save();menu(i)};
 if(window.ByteV10)window.ByteV10.mount(i,panel);
 }
 function feedback(d,a){return (a===d.correct?'Correct. ':'Not yet. The correct option is '+('ABCD'[d.correct])+'. ')+d.feedback}

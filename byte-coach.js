@@ -49,8 +49,8 @@
    addMessage("assistant","New topic, fresh start! I can explain, quiz you, give exam practice, or help debug Python. What would you like to do?");
    if(widget!==null && window.turnstile)window.turnstile.reset(widget);
  }
- function readRatings(){try{const o=JSON.parse(localStorage.getItem(recordKey));return o&&typeof o==="object"&&!Array.isArray(o)?o:{}}catch{return {}}}
- function writeRatings(o){try{localStorage.setItem(recordKey,JSON.stringify(o));return true}catch{return false}}
+ function readRatings(){return window.ByteProgress?.getRatings?.()||{}}
+ function writeRatings(o){return window.ByteProgress?.setRatings?.(o)||false}
  function ratingKey(course,id){return course+":"+id}
  function currentTopic(){return topics?.topic(courseEl.value,topicEl.value)||null}
  function updateMode(){
@@ -120,11 +120,22 @@
    const topic=currentTopic();
    if(!topic)return;
    const obj=readRatings();
-   obj[ratingKey(courseEl.value,topic[0])]={level:btn.dataset.confidence,at:new Date().toISOString().slice(0,10)};
+   obj[ratingKey(courseEl.value,topic[0])]={level:btn.dataset.confidence,at:new Date().toISOString()};
    const saved=writeRatings(obj);updateContext();
    if(!saved)$("coach-progress").textContent="Your browser blocked saving this rating.";
  }));
- $("coach-clear-progress").addEventListener("click",()=>{try{localStorage.removeItem(recordKey)}catch{}updateContext();});
+ $("coach-clear-progress").addEventListener("click",()=>{
+   if(window.ByteAccounts?.state()?.loggedIn){
+     window.open("byte-account.html","_blank","noopener");
+     setStatus("Manage signed-in progress and cloud deletion on the Account page.");
+     return;
+   }
+   const o=readRatings();
+   if(Object.keys(o).length){
+     if(!confirm("Clear your topic confidence ratings on this browser?"))return;
+   }
+   writeRatings({});updateContext();
+ });
  document.querySelectorAll("[data-coach-prompt]").forEach(btn=>btn.addEventListener("click",()=>{
    const mode=btn.dataset.coachAction;
    if(allowedModes.includes(mode)){modeEl.value=mode;updateMode();}
@@ -156,6 +167,8 @@
      if(widget===null)setStatus("Cloudflare verification did not load. Allow challenges.cloudflare.com, refresh or test a private window.");
    },8500);
  }
+ window.addEventListener("byteclub-account-progress-loaded",updateContext);
+ window.addEventListener("storage",e=>{if(e.key===recordKey)updateContext();});
  setBusy(false);
  form.addEventListener("submit",async event=>{
    event.preventDefault();
