@@ -1,0 +1,104 @@
+/* My Byte Club | editorial dashboard with familiar indigo, purple and cyan accents */
+.mybyte-page{padding-bottom:5rem;color:#1d2844}
+.mybyte-page .breadcrumb{padding-top:28px}
+.mybyte-hero{margin:18px 0 24px;padding:clamp(22px,4vw,40px);border-radius:22px;
+ background:linear-gradient(122deg,#171d3a,#202954 62%,#302d6a);color:#f6fbff;
+ display:grid;grid-template-columns:minmax(0,1.55fr) minmax(250px,.8fr);gap:34px;align-items:center}
+.mybyte-hero .overline{color:#85dce4;margin:0 0 12px}
+.mybyte-hero h1{font-size:clamp(2.1rem,4vw,3.6rem);letter-spacing:-.04em;line-height:1.12;margin:0 0 14px}
+.mybyte-hero h1 em{font-style:normal;color:#6ce8ee}
+.mybyte-hero p:not(.overline){max-width:650px;line-height:1.7;color:#dce9fb;margin:0 0 20px}
+.mybyte-trust{display:inline-block;font-size:.82rem;color:#d9f9ff;border:1px solid #4e7298;border-radius:999px;padding:8px 12px}
+.mybyte-trust span{color:#5ce6e6}
+.mybyte-course-panel{padding:24px;border:1px solid #496b99;border-radius:16px;background:#101d3d}
+.mybyte-course-panel label{display:block;font-size:.79rem;font-weight:800;letter-spacing:.045em;text-transform:uppercase;color:#c8efff;margin-bottom:12px}
+.mybyte-course-panel select{display:block;width:100%;color:#fff;background:#26345b;border:1px solid #7d99be;border-radius:8px;padding:12px;font:inherit;line-height:1.3}
+.mybyte-course-panel p{font-size:.84rem;color:#d3deef;margin:12px 0 0!important}
+.mybyte-overview{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:10px}
+.mybyte-metric{background:#fff;border:1px solid #dce3e7;border-radius:15px;padding:22px 19px;min-width:0}
+.mybyte-metric span{display:block;color:#525e75;font-weight:700;font-size:.78rem;letter-spacing:.035em;text-transform:uppercase}
+.mybyte-metric strong{display:block;font-size:clamp(1.8rem,3.1vw,2.65rem);font-weight:850;line-height:1.2;color:#252654;margin:9px 0;font-variant-numeric:tabular-nums}
+.mybyte-metric small{display:block;font-size:.77rem;line-height:1.45;color:#657087}
+.mybyte-data-note{font-size:.79rem;color:#6a7489;margin:8px 0 40px;line-height:1.5}
+.mybyte-columns{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(295px,.85fr);gap:30px}
+.mybyte-left,.mybyte-right{display:flex;flex-direction:column;gap:30px;min-width:0}
+.mybyte-section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:18px}
+.mybyte-section-head .overline{margin:0 0 8px;font-size:.68rem}
+.mybyte-section-head h2{font-size:clamp(1.6rem,2.5vw,2.3rem);margin:0}
+.mybyte-section-head p:last-child{margin:8px 0 0;color:#657087;line-height:1.55}
+.mybyte-small{font-size:.78rem;color:#738096}
+.mybyte-recs{display:flex;flex-direction:column;gap:12px}
+.mybyte-rec{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:19px;
+ background:#fff;border:1px solid #dfe6eb;border-radius:15px}
+.mybyte-rec-num{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;
+ background:#e5f7f9;color:#167283;font-family:Consolas,monospace;font-weight:800}
+.mybyte-rec h3{font-size:1.17rem;margin:0 0 6px;line-height:1.3}
+.mybyte-rec p{font-size:.88rem;line-height:1.55;color:#526075;margin:0 0 10px}
+.mybyte-rec .mybyte-rec-label{font-size:.7rem;font-weight:800;letter-spacing:.065em;text-transform:uppercase;color:#168b9a;margin:0 0 5px}
+.mybyte-rec-actions{display:flex;gap:9px;flex-wrap:wrap}
+.mybyte-rec-actions a{font-size:.79rem;font-weight:800;color:#126c81;text-decoration:underline;text-underline-offset:3px}
+.mybyte-rec-actions a:last-child{color:#4e448b}
+.mybyte-plan{background:#eaf5fa;padding:23px;border-radius:17px;border:1px solid #c9e4ee}
+.mybyte-plan .mybyte-section-head{margin-bottom:16px}
+.mybyte-steps{margin:0 0 19px;padding:0;list-style:none;display:grid;gap:10px;counter-reset:steps}
+.mybyte-steps li{display:grid;grid-template-columns:1fr;gap:2px;padding-left:44px;position:relative;counter-increment:steps}
+.mybyte-steps li:before{content:counter(steps);position:absolute;left:0;top:2px;width:30px;height:30px;
+ display:grid;place-items:center;background:#fff;color:#237c89;border-radius:50%;font-weight:800;font-family:Consolas,monospace}
+.mybyte-steps li strong{font-size:.87rem}
+.mybyte-steps li span{font-size:.83rem;color:#526479}
+.mybyte-button{display:inline-block;background:#1c3057;color:#fff!important;border-radius:9px;padding:12px 18px;font-size:.87rem;font-weight:800}
+.mybyte-button:hover{background:#2a4373}
+.mybyte-recent,.mybyte-care{border:1px solid #e0e5e9;background:#fff;border-radius:16px;padding:21px}
+.mybyte-recent .mybyte-section-head h2{font-size:1.55rem}
+.mybyte-recent-list{display:flex;flex-direction:column;gap:0}
+.mybyte-log{display:flex;gap:12px;justify-content:space-between;padding:12px 0;border-bottom:1px solid #edf0f2}
+.mybyte-log strong{font-size:.85rem;line-height:1.35;display:block}
+.mybyte-log span{font-size:.76rem;color:#758198;display:block}
+.mybyte-log time{font-size:.72rem;color:#7c8997;white-space:nowrap}
+.mybyte-text-link{color:#14778b;font-size:.82rem;display:inline-block;margin-top:18px;font-weight:750;text-decoration:underline;text-underline-offset:4px}
+.mybyte-care{background:#f5f4fa}
+.mybyte-care h2{font-size:1.23rem;margin:0 0 10px}
+.mybyte-care p{font-size:.84rem;line-height:1.6;color:#596478}
+.mybyte-data-actions{display:flex;gap:10px;flex-wrap:wrap}
+.mybyte-data-actions button{border:1px solid #9ba7ba;border-radius:7px;padding:9px 11px;font-size:.78rem;
+ background:#fff;color:#2b3654;font-weight:750}
+.mybyte-data-actions #mybyte-clear{border-color:#c9a3ac;color:#8b3c50}
+.mybyte-data-actions button:hover{background:#edf8fa}
+.mybyte-topics{margin-top:48px}
+.mybyte-filter{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 20px}
+.mybyte-filter button{font-size:.8rem;font-weight:700;padding:10px 13px;border:1px solid #d8e0e8;background:#fff;color:#465370;border-radius:999px}
+.mybyte-filter button[aria-pressed="true"]{background:#202a52;border-color:#202a52;color:#fff}
+.mybyte-topic-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.mybyte-topic{background:#fff;border:1px solid #dfe5eb;padding:17px;border-radius:13px;min-width:0}
+.mybyte-topic header{display:flex;justify-content:space-between;gap:9px;align-items:start;margin:0 0 8px}
+.mybyte-topic .mybyte-ref{font-family:Consolas,monospace;color:#75819a;font-size:.74rem}
+.mybyte-status{font-size:.7rem;padding:4px 7px;border-radius:999px;background:#f0f3f8;color:#505e74;font-weight:750;white-space:nowrap}
+.mybyte-status.is-good{background:#e6f7ee;color:#13664b}
+.mybyte-status.is-focus{background:#fff1e1;color:#945817}
+.mybyte-topic h3{font-size:1.03rem;line-height:1.35;margin:0 0 13px}
+.mybyte-topic-meta{display:flex;justify-content:space-between;gap:8px;font-size:.79rem;color:#657087}
+.mybyte-meter{height:6px;background:#e8ecf2;overflow:hidden;border-radius:999px;margin:9px 0 14px}
+.mybyte-meter>span{display:block;height:100%;background:#2db9ba;border-radius:999px}
+.mybyte-topic a{display:inline-block;margin-right:12px;font-size:.78rem;font-weight:800;color:#16748b;text-decoration:underline;text-underline-offset:3px}
+.mybyte-empty{padding:24px;border:1px dashed #c9d7df;background:#f9fbfc;border-radius:12px;
+ color:#526075;line-height:1.6}
+.mybyte-empty p{margin-bottom:12px}
+@media(max-width:1050px){.mybyte-topic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mybyte-columns{grid-template-columns:minmax(0,1.25fr) minmax(255px,.75fr)}}
+@media(max-width:760px){.mybyte-hero,.mybyte-columns{grid-template-columns:1fr}.mybyte-hero{gap:22px}
+.mybyte-overview{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mybyte-section-head{align-items:start;flex-direction:column}
+.mybyte-page .breadcrumb{padding-top:14px}}
+@media(max-width:510px){.mybyte-page{padding-bottom:4rem}.mybyte-hero{margin:6px -12px 20px;border-radius:12px}
+.mybyte-metric{padding:14px}.mybyte-metric strong{font-size:1.75rem}
+.mybyte-topic-grid{grid-template-columns:1fr}.mybyte-rec{padding:14px;grid-template-columns:32px 1fr}
+.mybyte-rec-num{width:30px;height:30px}}
+@media(prefers-reduced-motion:reduce){.mybyte-page *{scroll-behavior:auto!important}}
+
+/* Student's own confidence is a self-rating, distinct from quiz accuracy. */
+.mybyte-confidence{border-top:1px solid #ecf0f3;margin-top:13px;padding-top:11px}
+.mybyte-conf-label{display:block;font-size:.72rem;color:#627087;margin-bottom:7px}
+.mybyte-conf-options{display:flex;flex-wrap:wrap;gap:5px}
+.mybyte-conf-options button{font-size:.7rem;padding:6px 8px;border:1px solid #ced9e1;
+ border-radius:7px;background:#f6f9fc;color:#3c4f66;font-weight:700;line-height:1.3}
+.mybyte-conf-options button[aria-pressed="true"]{background:#1b7586;color:#fff;border-color:#1b7586}
+.mybyte-conf-options button:focus-visible{outline:3px solid #12b1c5;outline-offset:2px}

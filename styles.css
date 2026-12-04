@@ -529,3 +529,17 @@ kbd{border:1px solid #c6c7cc;border-bottom:3px solid #b5b7c1;border-radius:4px;b
 
 /* Daily Byte homepage invitation */
 .daily-promo{display:flex;align-items:center;justify-content:space-between;gap:24px;background:#eaf8fb;border-left:5px solid #1abccd;padding:30px 32px;margin:35px 0}.daily-promo h2{font-size:clamp(1.6rem,3vw,2.4rem);margin:8px 0}.daily-promo h2 em{color:#16899b}.daily-promo p:not(.overline){max-width:650px;line-height:1.6}.daily-promo .action-link{flex-shrink:0}@media(max-width:800px){.daily-promo{flex-direction:column;align-items:start}.site-nav .nav-links{flex-wrap:wrap}}
+
+/* My Byte Club navigation: keep eight destinations reachable on narrow screens. */
+.site-nav .nav-links{min-width:0;max-width:100%}
+@media(max-width:1140px){
+ .site-nav .nav-links{flex:1 1 auto;overflow-x:auto;overflow-y:hidden;flex-wrap:nowrap!important;
+   scrollbar-width:thin;scrollbar-color:#bedde6 transparent}
+ .site-nav .nav-links .nav-link{flex:0 0 auto;padding-left:12px;padding-right:12px;font-size:.83rem}
+ .site-nav .nav-links .nav-play{margin-left:4px}
+}
+@media(max-width:780px){
+ .site-nav .nav-inner{justify-content:flex-start}
+ .site-nav .nav-links{width:100%;justify-content:flex-start;gap:2px}
+ .site-nav .nav-link[aria-current="page"]:after{left:12px;right:12px}
+}

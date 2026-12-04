@@ -1,0 +1,11 @@
+/* My Byte Club homepage invitation: familiar editorial styling */
+.mybyte-home-promo{display:flex;align-items:center;justify-content:space-between;gap:30px;
+ border:1px solid #c7dbe7;border-radius:15px;background:linear-gradient(110deg,#e8f6fa,#eeeefa);
+ padding:30px 34px;margin:4px 0 44px}
+.mybyte-home-promo .overline{margin:0 0 8px}
+.mybyte-home-promo h2{font-size:clamp(1.65rem,3vw,2.5rem);margin:0 0 9px}
+.mybyte-home-promo h2 em{color:#208896}
+.mybyte-home-promo p:not(.overline){max-width:670px;line-height:1.55;margin:0 0 11px}
+.mybyte-home-promo .mybyte-home-quick{font-size:.8rem;color:#415d75;font-weight:750}
+.mybyte-home-promo>.action-link{flex-shrink:0;text-align:center}
+@media(max-width:760px){.mybyte-home-promo{flex-direction:column;align-items:start;margin:10px 0 34px;padding:24px}}

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="My Byte Club: private progress, topic confidence and smart Computer Science revision recommendations.">
+<meta name="theme-color" content="#171d3a">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="my-byte-club.css">
+<link rel="stylesheet" href="byte-coach-widget.css">
+<title>My Byte Club | Personal revision dashboard</title>
+</head>
+<body data-page="my-byte-club">
+<a href="#main" class="skip-link">Skip to dashboard</a>
+<header class="site-header"><div class="banner-wrap"><img class="banner-img" width="1600" height="450"
+src="assets/byte-club-tech.svg" alt="Byte Club: Computing done differently"></div></header>
+<nav aria-label="Main navigation" class="site-nav"><div class="nav-inner">
+<a aria-label="Byte Club home" class="nav-brand" href="index.html"><img src="assets/byte-buddy.svg" width="26" height="26" alt=""><span>BYTE CLUB</span></a>
+<div class="nav-links"><a class="nav-link" href="index.html">Home</a><a class="nav-link" href="gcse.html">GCSE</a><a class="nav-link" href="a-level.html">A Level</a>
+<a class="nav-link" href="byte-blog.html">Byte Blog</a><a class="nav-link daily-nav" href="daily-byte.html">Daily Byte</a>
+<a class="nav-link" aria-current="page" href="my-byte-club.html">My Byte Club</a>
+<a class="nav-link" href="byte-break.html">Byte Break</a><a class="nav-link" href="byte-coach.html">Byte Coach</a></div>
+</div></nav>
+<main id="main" class="container mybyte-page">
+<div class="breadcrumb"><a href="index.html">Home</a> / My Byte Club</div>
+<section class="mybyte-hero" aria-labelledby="mybyte-heading">
+<div><p class="overline">YOUR REVISION / YOUR PROGRESS</p><h1 id="mybyte-heading">Welcome to <em>My Byte Club.</em></h1>
+<p>See what you've practised, spot topics worth revisiting, and find your next activity. Every answer is another chance to improve.</p>
+<div class="mybyte-trust"><span aria-hidden="true">◈</span> No login. No personal details. Progress is stored in this browser only.</div></div>
+<aside class="mybyte-course-panel">
+<label for="mybyte-course">Your Computer Science course</label>
+<select id="mybyte-course"><option value="GCSE Edexcel">GCSE · Pearson Edexcel 1CP2</option>
+<option value="GCSE OCR">GCSE · OCR J277</option><option value="GCSE AQA">GCSE · AQA 8525 (2027)</option>
+<option value="OCR A Level">A Level · OCR H446</option></select>
+<p id="mybyte-course-intro">Choose your course to personalise your suggestions.</p>
+</aside>
+</section>
+<section class="mybyte-overview" aria-label="Revision summary">
+<article class="mybyte-metric"><span>Correct answers</span><strong id="mybyte-correct">—</strong><small id="mybyte-accuracy">From recorded question attempts</small></article>
+<article class="mybyte-metric"><span>Topics practised</span><strong id="mybyte-topics">—</strong><small>Across your chosen course</small></article>
+<article class="mybyte-metric"><span>Questions attempted</span><strong id="mybyte-questions">—</strong><small>Knowledge checks and Daily Byte</small></article>
+<article class="mybyte-metric"><span>Daily Byte</span><strong id="mybyte-daily">—</strong><small id="mybyte-daily-caption">From existing Daily Byte history</small></article>
+</section>
+<p class="mybyte-data-note">Results show recorded practice, not an official exam grade or a guarantee of mastery. Earlier quizzes may not be included; tracking begins with this upgrade. Daily Byte history is displayed separately.</p>
+<section class="mybyte-columns" aria-label="Recommended activities and recent work">
+<div class="mybyte-left">
+<section class="mybyte-recommendations" aria-labelledby="mybyte-recs-title">
+<div class="mybyte-section-head"><div><p class="overline">REVISE WITH PURPOSE</p><h2 id="mybyte-recs-title">Your next three Bytes.</h2></div><span class="mybyte-small">Based on your answers and topic confidence</span></div>
+<div id="mybyte-recommendations" class="mybyte-recs" aria-live="polite"></div>
+</section>
+<section class="mybyte-plan" aria-labelledby="mybyte-plan-title">
+<div class="mybyte-section-head"><div><p class="overline">15-MINUTE REVISION ROUTE</p><h2 id="mybyte-plan-title">A little practice. A lot of progress.</h2></div></div>
+<ol class="mybyte-steps"><li><strong>5 minutes · Learn</strong><span>Revisit one idea or a worked example.</span></li>
+<li><strong>5 minutes · Retrieve</strong><span>Answer questions without looking at notes.</span></li>
+<li><strong>5 minutes · Improve</strong><span>Use Byte Coach for a hint, then explain it yourself.</span></li></ol>
+<a id="mybyte-plan-start" class="mybyte-button" href="gcse.html">Start a 15-minute revision session ↗</a>
+</section>
+</div>
+<div class="mybyte-right">
+<section class="mybyte-recent" aria-labelledby="mybyte-recent-title"><div class="mybyte-section-head"><div><p class="overline">YOUR ACTIVITY</p><h2 id="mybyte-recent-title">Recent practice.</h2></div></div>
+<div id="mybyte-activity" aria-live="polite"></div>
+<a class="mybyte-text-link" href="daily-byte.html">Try today's Daily Byte ↗</a>
+</section>
+<section class="mybyte-care" aria-labelledby="mybyte-care-title"><h2 id="mybyte-care-title">Your progress, your device.</h2>
+<p>Question results and topic confidence are stored locally, not in student accounts. We don't store your answers or code in this dashboard.</p>
+<div class="mybyte-data-actions"><button id="mybyte-export" type="button">Export my progress</button><button id="mybyte-clear" type="button">Clear dashboard data</button></div>
+<p id="mybyte-data-status" role="status" class="mybyte-small">Clearing this dashboard also clears Byte Coach confidence ratings, but not earlier Daily Byte scores or other saved coursework.</p>
+</section>
+</div>
+</section>
+<section class="mybyte-topics" aria-labelledby="mybyte-topics-title">
+<div class="mybyte-section-head"><div><p class="overline">TOPIC-BY-TOPIC</p><h2 id="mybyte-topics-title">Your revision map.</h2><p>Track recent answers, revisit tricky topics and choose what to learn next.</p></div></div>
+<div class="mybyte-filter" role="group" aria-label="Filter revision topics">
+<button type="button" data-mybyte-filter="all" aria-pressed="true">All topics</button>
+<button type="button" data-mybyte-filter="attention" aria-pressed="false">Needs practice</button>
+<button type="button" data-mybyte-filter="due" aria-pressed="false">Ready to revisit</button>
+<button type="button" data-mybyte-filter="started" aria-pressed="false">Practised</button>
+<button type="button" data-mybyte-filter="unseen" aria-pressed="false">Not started</button></div>
+<div id="mybyte-topic-grid" class="mybyte-topic-grid" aria-live="polite"></div>
+</section>
+</main>
+<footer class="site-footer"><div class="container footer-inner"><p><strong>Byte Club</strong> / Computing done differently.</p><p>Creating Future Ready Students.</p></div></footer>
+<script defer src="byte-coach-syllabus.js"></script>
+<script defer src="byte-progress.js"></script>
+<script defer src="my-byte-club.js"></script>
+<script defer src="byte-coach-widget.js"></script>
+</body>
+</html>
