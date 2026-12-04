@@ -1,0 +1,8 @@
+/* Contextual guidance links inside GCSE and A Level modules. */
+.coach-module-invite{margin:1rem 0 1.6rem;padding:1.1rem 1.25rem;background:linear-gradient(120deg,#132d48,#212552);color:#fff;border:1px solid #4c779c;border-radius:14px;box-shadow:0 6px 20px rgba(3,9,32,.12)}
+.coach-module-invite strong{display:block;color:#8bf5ef;font-size:1.07rem}
+.coach-module-invite p{margin:.45rem 0 1rem;color:#e2eafd;line-height:1.5}
+.coach-module-actions{display:flex;flex-wrap:wrap;gap:.65rem}
+.coach-module-actions a{display:inline-block;padding:.65rem .9rem;border-radius:9px;background:#42d9df;color:#101a35!important;font-weight:750;text-decoration:none}
+.coach-module-actions a+ a{background:#263d63;color:#fff!important;border:1px solid #91a6cc}
+.coach-module-actions a:focus-visible{outline:3px solid #fff;outline-offset:2px}
