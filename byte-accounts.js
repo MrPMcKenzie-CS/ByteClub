@@ -85,7 +85,8 @@
   async function refreshUser(){
     if(!client)return;
     const {data,error}=await client.auth.getUser();
-    if(error||!data?.user){await handleSignedOut();return;}
+    if(error){status.ready=true;inform("Unable to verify your session right now. Your local progress has not been erased. Retry when online.");return;}
+    if(!data?.user){await handleSignedOut();return;}
     const next=data.user;
     if(currentUser?.id===next.id&&status.loggedIn&&status.ready)return;
     if(owner()&&owner()!==next.id){
@@ -168,9 +169,16 @@
   }
   async function fetchAll(table,fields){
     const rows=[];
+    const columns={
+      byteclub_progress_events:["event_id"],
+      byteclub_topic_confidence:["course","topic_id"],
+      byteclub_daily_results:["course","day"]
+    }[table];
+    if(!columns)throw new Error("Unknown sync table.");
     for(let offset=0;offset<5000;offset+=400){
-      const {data,error}=await client.from(table).select(fields).eq("user_id",currentUser.id)
-        .order("user_id",{ascending:true}).range(offset,offset+399);
+      let query=client.from(table).select(fields).eq("user_id",currentUser.id);
+      for(const col of columns)query=query.order(col,{ascending:true});
+      const {data,error}=await query.range(offset,offset+399);
       if(error)throw error;
       rows.push(...(data||[]));
       if(!data||data.length<400)return rows;
@@ -189,6 +197,7 @@
     if(!isAuthorized()||!client)return false;
     if(activeSync)return activeSync;
     activeSync=(async()=>{
+      const syncUserId=currentUser.id;
       syncing=true;status.syncing=true;inform("Syncing progress securely…");
       try{
         // Pull first and only upload locally created events absent from this user.
@@ -198,7 +207,7 @@
         const localEvents=progress.read().events;
         const missing=localEvents.filter(x=>x.id&&!remoteIDs.has(x.id));
         await upload("byteclub_progress_events",missing.map(x=>({
-          user_id:currentUser.id,event_id:x.id,at:new Date(x.at).toISOString(),
+          user_id:syncUserId,event_id:x.id,at:new Date(x.at).toISOString(),
           course:x.course,topic_id:x.topicId,kind:x.kind,correct:x.correct,source:x.source
         })),"user_id,event_id",true);
 
@@ -211,7 +220,7 @@
         for(const [key,item] of Object.entries(localConfidence)){
           const divider=key.lastIndexOf(":"),course=key.slice(0,divider),topic=key.slice(divider+1);
           if(!newRatings[key]||Date.parse(item.at)>Date.parse(newRatings[key].at)){
-            confidenceToPush.push({user_id:currentUser.id,course,topic_id:topic,level:item.level,updated_at:new Date(item.at).toISOString()});
+            confidenceToPush.push({user_id:syncUserId,course,topic_id:topic,level:item.level,updated_at:new Date(item.at).toISOString()});
             newRatings[key]=item;
           }
         }
@@ -222,21 +231,21 @@
         for(const r of localDaily){
           const existing=dailyKeys.get(r.course+":"+r.day);
           if(!existing||r.score>existing.score){
-            dailyToPush.push({...r,user_id:currentUser.id,updated_at:new Date().toISOString()});
+            dailyToPush.push({...r,user_id:syncUserId,updated_at:new Date().toISOString()});
             dailyKeys.set(r.course+":"+r.day,r);
           }
         }
         await upload("byteclub_daily_results",dailyToPush,"user_id,course,day");
 
         const {data:settings,error:settingsError}=await client
-          .from("byteclub_student_settings").select("preferred_course").eq("user_id",currentUser.id).maybeSingle();
+          .from("byteclub_student_settings").select("preferred_course").eq("user_id",syncUserId).maybeSingle();
         if(settingsError)throw settingsError;
         const courseList=["GCSE Edexcel","GCSE OCR","GCSE AQA","OCR A Level"];
         const localCourse=localGet("byteclub-my-course-v1");
         if(courseDirty||!settings){
           const prefer=courseList.includes(localCourse)?localCourse:"GCSE Edexcel";
           const {error}=await client.from("byteclub_student_settings").upsert({
-            user_id:currentUser.id,preferred_course:prefer,updated_at:new Date().toISOString()
+            user_id:syncUserId,preferred_course:prefer,updated_at:new Date().toISOString()
           },{onConflict:"user_id"});
           if(error)throw error;
           courseDirty=false;
@@ -245,6 +254,8 @@
           window.dispatchEvent(new CustomEvent("byteclub-account-course",{detail:{course:settings.preferred_course}}));
         }
 
+        // Do not merge records from another account if sign-out happened mid-sync.
+        if(currentUser?.id!==syncUserId||!isAuthorized())throw new Error("The account changed during syncing.");
         // Merge only validated progress metadata; don't send drafts or messages.
         suspend=true;
         progress.mergeEvents(remoteRows.map(r=>({
@@ -254,7 +265,7 @@
         progress.mergeRatings(newRatings);
         addCloudDaily([...dailyKeys.values()]);
         suspend=false;
-        window.dispatchEvent(new Event("byteclub-progress-changed"));
+        window.dispatchEvent(new Event("byteclub-account-progress-loaded"));
         status.lastSync=Date.now();inform("Progress saved to your account.");
         return true;
       }catch(e){
@@ -280,6 +291,7 @@
     await init();
     if(!client)throw new Error("Account service is unavailable.");
     if(syncTimer)clearTimeout(syncTimer);
+    if(activeSync)await activeSync;
     const {error}=await client.auth.signOut({scope:"local"});
     if(error)throw error;
     await handleSignedOut();
