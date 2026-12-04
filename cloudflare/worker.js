@@ -19,7 +19,7 @@ const COURSE_TOPICS={
 const COURSES=Object.keys(COURSE_TOPICS);
 const MODES=["Explain","Give a hint","Quiz me","Exam practice","Review my answer","Debug my code","Plan revision"];
 const ACTIVITIES=["learn","try","quiz","exam","code","python","sql","trace","ref"];
-const PERSONAL_DATA=/(?:[\\w.+-]+@[\\w.-]+\\.[a-z]{2,}|\\b(?:\\+44\\s?7\\d{3}|07\\d{3})[\\s-]?\\d{3}[\\s-]?\\d{3}\\b|\\bmy\\s+(?:password|phone number|email address|home address|full name)\\s*(?:is|:)\\b|\\bsk-[A-Za-z0-9_-]{16,}\\b)/i;
+const PERSONAL_DATA=/(?:[\w.+-]+@[\w.-]+\.[a-z]{2,}|\b(?:\+44\s?7\d{3}|07\d{3})[\s-]?\d{3}[\s-]?\d{3}\b|\bmy\s+(?:password|phone number|email address|home address|full name)\s*(?:is|:)\b|\bsk-[A-Za-z0-9_-]{16,}\b)/i;
 
 function replyJson(data, status = 200, origin = ALLOWED_ORIGIN) {
   return new Response(JSON.stringify(data), {
