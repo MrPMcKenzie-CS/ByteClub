@@ -17,25 +17,44 @@
 <p>Ask about algorithms, Python, networks, data and more. Get hints, worked examples, quick questions and debugging guidance — without handing over your thinking.</p></div>
 <div class="coach-layout">
 <section class="coach-panel" aria-label="Byte Coach chat">
-<div class="coach-toolbar"><label for="coach-course">Your course</label><select id="coach-course"><option>GCSE Edexcel</option><option>GCSE OCR</option><option>GCSE AQA</option><option>OCR A Level</option></select>
-<label for="coach-mode">How can I help?</label><select id="coach-mode"><option>Explain</option><option>Give a hint</option><option>Quiz me</option><option>Debug my code</option></select></div>
+<div class="coach-toolbar">
+<label for="coach-course">Your course</label>
+<select id="coach-course"><option>GCSE Edexcel</option><option>GCSE OCR</option><option>GCSE AQA</option><option>OCR A Level</option></select>
+<label for="coach-topic">Revision topic</label><select id="coach-topic" aria-label="Revision topic"></select>
+<label for="coach-mode">How can I help?</label><select id="coach-mode">
+<option>Explain</option><option>Give a hint</option><option>Quiz me</option><option>Exam practice</option><option>Review my answer</option><option>Debug my code</option><option>Plan revision</option>
+</select>
+<div class="coach-marks-row" id="coach-marks-row" hidden><label for="coach-marks">Original exam-style question</label><select id="coach-marks"><option value="2">2 marks</option><option value="4" selected>4 marks</option><option value="6">6 marks</option></select></div>
+</div><div class="coach-context" id="coach-context" hidden><span id="coach-context-name"></span> <a id="coach-back" href="gcse.html">← Back to this module</a></div>
 <div id="coach-messages" class="coach-messages" role="log" aria-live="polite" aria-relevant="additions text">
-<div class="coach-message coach-assistant">Hello! I'm Byte Coach. Choose your course and ask a Computing question. I can explain a topic, give hints or help you debug code.</div></div>
+<div class="coach-message coach-assistant">Hello! I’m Byte Coach. Choose a topic and ask for an explanation, a hint, original exam practice or debugging guidance. I’ll help you think through it.</div></div>
 <form id="coach-form">
 <label for="coach-input">Your Computing question</label><textarea id="coach-input" rows="3" maxlength="1600" placeholder="e.g. Why does binary search require sorted data?" required></textarea>
+<p class="coach-privacy-summary">Please don't enter your name, school, passwords or personal information. Your question and recent chat are sent to Cloudflare for AI processing. AI may be incorrect. <a href="byte-coach-privacy.html">Privacy &amp; safer study</a>.</p>
+<label class="coach-consent"><input id="coach-agree" type="checkbox" required> I understand this is an AI study helper and will not share personal details.</label>
 <div class="coach-security"><div id="coach-turnstile"></div><p id="coach-setup" class="coach-setup" hidden></p></div>
 <div class="coach-controls"><span id="coach-status" role="status">Questions are sent to an AI service. Please do not include names or personal information.</span><button type="submit" id="coach-send">Ask Byte Coach →</button></div></form>
 </section>
-<aside class="coach-side"><h2>Make it your own</h2><p>Choose a prompt to try:</p>
-<button type="button" data-coach-prompt="Explain binary search with a worked example and then quiz me.">Explain binary search</button>
-<button type="button" data-coach-prompt="Test me on logic gates, one question at a time.">Quiz me on logic gates</button>
-<button type="button" data-coach-prompt="Help me understand how Python FOR loops work, with a small example.">Practise Python loops</button>
-<h3>Using AI responsibly</h3><p>AI can make mistakes. Verify answers against your revision notes and specification. Never paste passwords, personal details or identifiable coursework.</p>
-<p>Byte Coach is a study helper, not an examiner or a replacement for your teacher.</p>
-<button type="button" id="coach-clear" class="coach-clear">Start a new chat</button></aside>
+<aside class="coach-side">
+<h2>Try a study move</h2><p>Choose one to start:</p>
+<button type="button" data-coach-action="Explain" data-coach-prompt="Explain this topic using a clear worked example, then check my understanding.">Explain this topic</button>
+<button type="button" data-coach-action="Quiz me" data-coach-prompt="Quiz me on this topic, one question at a time, and explain each answer.">Quiz me</button>
+<button type="button" data-coach-action="Exam practice" data-coach-prompt="Give me one original exam-style question about this topic. Wait for my answer before giving feedback.">Give me an exam question</button>
+<button type="button" data-coach-action="Debug my code" data-coach-prompt="Help me debug my Python code. Ask me to paste a short, non-identifiable example and tell you what it should do.">Debug Python</button>
+<div class="coach-progress-card"><h3>My topic confidence</h3><p>Choose how you feel about this topic. Ratings stay on this browser — they aren't sent to the AI.</p>
+<div class="coach-confidence" role="group" aria-label="How confident are you with this topic?">
+<button type="button" data-confidence="need">Need practice</button><button type="button" data-confidence="developing">Getting there</button><button type="button" data-confidence="confident">Confident</button>
+</div><p id="coach-progress" role="status" class="coach-muted"></p>
+<h3>My revision priorities</h3><div id="coach-priorities" class="coach-priorities" aria-live="polite"></div>
+<button type="button" id="coach-clear-progress" class="coach-clear">Clear topic ratings on this device</button>
+</div>
+<h3>Using AI responsibly</h3><p>Responses are study guidance, not official mark schemes or grades. Check the specification and your teacher's advice. AI must not complete assessed coursework for you.</p>
+<p><a id="coach-spec-link" href="#" target="_blank" rel="noopener noreferrer">Official course specification ↗</a> · <a href="byte-coach-privacy.html">Privacy &amp; safer study</a></p>
+<button type="button" id="coach-clear" class="coach-clear">Start a new chat</button>
+</aside>
 </div>
 </main><footer class="site-footer"><div class="container footer-inner"><p><strong>Byte Club</strong> / Small bytes. Big brainpower.</p><p>Made by a real teacher. Powered by curiosity.</p></div></footer>
 <script defer src="byte-coach-config.js"></script>
-<script defer src="byte-coach.js"></script>
+<script defer src="byte-coach-syllabus.js"></script><script defer src="byte-coach.js"></script>
 <script defer src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=byteCoachTurnstileLoaded"></script>
 </body></html>
