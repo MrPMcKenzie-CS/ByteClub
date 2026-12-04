@@ -89,7 +89,7 @@
       const topic=progress.topics(selected).find(t=>t[0]===event.topicId);
       const row=tag("div","","mybyte-log"),left=document.createElement("div");
       const name=topic?topic[1]:"Mixed-topic practice";
-      const description=event.kind==="coding"?(event.correct?"Passed Python test cases":"Practised Python debugging"):(event.correct?"Correct answer":"Question to revisit");
+      const description=event.kind==="coding"?(event.correct?"Passed Python test cases":"Practised Python debugging"):event.kind==="written"?"Reviewed a written answer":(event.correct?"Correct answer":"Question to revisit");
       left.append(tag("strong",name),tag("span",description+" · "+(event.source==="daily-byte"?"Daily Byte":event.source==="python-lab"?"Python Lab":"Topic practice")));
       const time=document.createElement("time");time.dateTime=new Date(event.at).toISOString();time.textContent=progress.dateLabel(event.at);
       row.append(left,time);list.append(row);
