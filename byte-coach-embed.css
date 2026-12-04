@@ -1,0 +1,29 @@
+/* Only applies when Byte Coach is displayed inside the floating chat drawer. */
+html.bc-embedded,html.bc-embedded body{margin:0;min-height:100%;background:#0e1830;color:#f5f8ff}
+.bc-embedded .site-header,.bc-embedded .site-nav,.bc-embedded .site-footer,
+.bc-embedded .skip-link,.bc-embedded .breadcrumb,.bc-embedded .coach-intro,
+.bc-embedded .coach-side{display:none!important}
+.bc-embedded .coach-page{max-width:none!important;margin:0!important;padding:0!important}
+.bc-embedded .coach-layout{display:block!important;max-width:none!important;margin:0!important}
+.bc-embedded .coach-panel{display:flex;flex-direction:column;min-height:100dvh;
+ padding:12px 12px 22px;border:0;border-radius:0;background:#101a33}
+.bc-embedded .coach-toolbar{display:grid!important;grid-template-columns:minmax(105px,37%) minmax(0,1fr);
+ gap:6px 8px;margin:0 0 12px;align-items:center}
+.bc-embedded .coach-toolbar>label{margin:0;font-size:.82rem}
+.bc-embedded .coach-toolbar>select{width:100%;min-width:0;padding:8px;font-size:.86rem}
+.bc-embedded .coach-marks-row{grid-column:1/-1;gap:8px}
+.bc-embedded .coach-marks-row select{max-width:110px;padding:6px}
+.bc-embedded .coach-context{padding:8px 10px;margin:0 0 9px;font-size:.78rem}
+.bc-embedded .coach-context a{display:none}
+.bc-embedded .coach-messages{height:clamp(145px,27dvh,320px);min-height:145px;flex:1 1 240px;
+ padding:9px;gap:10px;margin-bottom:12px}
+.bc-embedded .coach-message{font-size:.89rem;padding:10px;line-height:1.5}
+.bc-embedded .coach-panel form>label:first-child{font-size:.88rem}
+.bc-embedded .coach-panel textarea{min-height:72px;height:82px;padding:9px;font-size:.9rem}
+.bc-embedded .coach-panel .coach-privacy-summary{font-size:.75rem;line-height:1.42;margin:9px 0}
+.bc-embedded .coach-panel .coach-consent{font-size:.78rem!important;margin:8px 0}
+.bc-embedded .coach-security{margin-top:5px}
+.bc-embedded .coach-controls{margin-top:8px;gap:6px}
+.bc-embedded .coach-controls #coach-status{font-size:.73rem;min-height:0;line-height:1.35}
+.bc-embedded .coach-controls button{padding:9px 12px}
+.bc-embedded .coach-panel form{flex:0 0 auto}

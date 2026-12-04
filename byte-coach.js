@@ -13,6 +13,20 @@
  const recordKey="byteclub-coach-confidence-v1";
  const allowedModes=["Explain","Give a hint","Quiz me","Exam practice","Review my answer","Debug my code","Plan revision"];
  const params=new URLSearchParams(location.search);
+ // Compact same-origin view inside the optional floating tutor drawer.
+ if(params.get("embed")==="1"){
+   document.documentElement.classList.add("bc-embedded");
+   document.addEventListener("keydown",event=>{
+     if(event.key==="Escape" && window.parent!==window){
+       window.parent.postMessage({type:"BYTE_COACH_WIDGET_CLOSE"},location.origin);
+     }
+   });
+   // Reference, privacy and course links open outside the small chat iframe.
+   document.addEventListener("click",event=>{
+     const anchor=event.target?.closest?.("a[href]");
+     if(anchor){anchor.target="_blank";anchor.rel="noopener noreferrer";}
+   },true);
+ }
  const configured=Boolean(/^https:\/\//.test(cfg.apiUrl||"")&&typeof cfg.turnstileSiteKey==="string"&&cfg.turnstileSiteKey.length>8);
  const history=[];
  let widget=null,busy=false,activity="learn";
