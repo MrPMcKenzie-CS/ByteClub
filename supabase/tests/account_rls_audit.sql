@@ -1,30 +1,30 @@
 -- Run after the migration in your Supabase SQL Editor.
 -- This is a structural audit, NOT a replacement for actual two-account RLS tests.
 do $$
-declare table_name text;
+declare v_table text;
 begin
-  foreach table_name in array array[
+  foreach v_table in array array[
     'byteclub_progress_events','byteclub_topic_confidence',
     'byteclub_daily_results','byteclub_student_settings'
   ] loop
     if not exists (
       select 1 from pg_catalog.pg_class t
       join pg_catalog.pg_namespace n on n.oid=t.relnamespace
-      where n.nspname='public' and t.relname=table_name and t.relrowsecurity
+      where n.nspname='public' and t.relname=v_table and t.relrowsecurity
     ) then
-      raise exception 'RLS missing for table %', table_name;
+      raise exception 'RLS missing for table %', v_table;
     end if;
     if exists (
       select 1 from information_schema.role_table_grants
-      where table_schema='public' and table_name=table_name and grantee='anon'
+      where table_schema='public' and table_name=v_table and grantee='anon'
     ) then
-      raise exception 'Anonymous grants must not be present for %', table_name;
+      raise exception 'Anonymous grants must not be present for %', v_table;
     end if;
     if not exists (
       select 1 from pg_catalog.pg_policies
-      where schemaname='public' and tablename=table_name and roles @> array['authenticated']::name[]
+      where schemaname='public' and tablename=v_table and roles @> array['authenticated']::name[]
     ) then
-      raise exception 'Missing authenticated owner policies for %', table_name;
+      raise exception 'Missing authenticated owner policies for %', v_table;
     end if;
   end loop;
 end $$;
