@@ -5,7 +5,7 @@
   const KEY="byteclub-progress-v1";
   const RATINGS="byteclub-coach-confidence-v1";
   const COURSES={"edexcel":"GCSE Edexcel","ocr":"GCSE OCR","aqa":"GCSE AQA","alevel":"OCR A Level"};
-  const SOURCES=["gcse-quiz","ocr-quiz","aqa-quiz","a-level-bank","a-level-check","daily-byte","python-lab","exam-practice"];
+  const SOURCES=["gcse-quiz","ocr-quiz","aqa-quiz","a-level-bank","a-level-check","daily-byte","python-lab","exam-practice","unit-complete"];
   const MAX_EVENTS=600;
   const syllabus=()=>window.BYTE_COACH_SYLLABUS||{};
   const normalized=(name)=>COURSES[name]||name;
@@ -19,11 +19,12 @@
     const id=UUID.test(e.id||"")?e.id:newId(),at=Number(e.at);
     if(!id||!Number.isFinite(at)||at<1735689600000||at>Date.now()+86400000||
       !syllabus()[e.course]||!(e.topicId===""||validTopic(e.course,e.topicId))||
-      !["question","coding","written"].includes(e.kind)||![0,1].includes(e.correct)||
+      !["question","coding","written","completed"].includes(e.kind)||![0,1].includes(e.correct)||
       !SOURCES.includes(e.source))return null;
     if((e.kind==="question"&&!["gcse-quiz","ocr-quiz","aqa-quiz","a-level-bank","a-level-check","daily-byte"].includes(e.source))||
        (e.kind==="coding"&&e.source!=="python-lab")||
-       (e.kind==="written"&&(e.source!=="exam-practice"||e.correct!==0)))return null;
+       (e.kind==="written"&&(e.source!=="exam-practice"||e.correct!==0))||
+       (e.kind==="completed"&&e.source!=="unit-complete"))return null;
     return {id,at,course:e.course,topicId:String(e.topicId||""),kind:e.kind,correct:e.correct,source:e.source};
   }
   function cleanEvents(array){
@@ -52,7 +53,7 @@
   }
   function record({course,topicId="",kind="question",correct,source}={}){
     const c=normalized(course),id=String(topicId||"");
-    if(!syllabus()[c]||!["question","coding","written"].includes(kind)||![true,false,1,0].includes(correct)||
+    if(!syllabus()[c]||!["question","coding","written","completed"].includes(kind)||![true,false,1,0].includes(correct)||
       !SOURCES.includes(source)||id!==""&&!validTopic(c,id))return false;
     const data=read();
     if(kind==="written"&&data.events.some(x=>x.course===c&&x.topicId===id&&x.kind==="written"&&x.source===source&&Date.now()-x.at<15000))return true;
@@ -109,6 +110,7 @@
   }
   function topicStats(course,id,all){
     const events=all.filter(e=>e.topicId===id),qs=events.filter(e=>e.kind==="question");
+    const completion=events.filter(e=>e.kind==="completed").slice(-1)[0];
     const latest=qs.slice(-12),correct=latest.reduce((a,x)=>a+x.correct,0);
     const score=latest.length?Math.round(100*correct/latest.length):null;
     const last=events.length?events[events.length-1].at:null;
@@ -116,7 +118,7 @@
     const level=confidence(course,id);
     const interval=score===null?7:score<60?1:score<85?3:7;
     const due=last!==null&&age>=interval;
-    return {topicId:id,events:events.length,questions:qs.length,
+    return {topicId:id,completed:Boolean(completion?.correct),events:events.length,questions:qs.length,
       correct:qs.reduce((a,x)=>a+x.correct,0),recentQuestions:latest.length,score,
       last,age,level,due,interval,practiceCount:events.filter(x=>x.kind==="coding").length,
       codingSuccess:events.filter(x=>x.kind==="coding"&&x.correct).length};
