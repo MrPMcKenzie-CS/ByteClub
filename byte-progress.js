@@ -47,6 +47,15 @@
     const data=parse(RATINGS,{});
     return data?.[normalized(course)+":"+String(topicId)]?.level||"";
   }
+  function setConfidence(course,topicId,level){
+    const c=normalized(course),id=String(topicId);
+    if(!validTopic(c,id)||!["need","developing","confident"].includes(level))return false;
+    const data=parse(RATINGS,{});
+    const ratings=data&&typeof data==="object"&&!Array.isArray(data)?data:{};
+    ratings[c+":"+id]={level,at:new Date().toISOString().slice(0,10)};
+    try{localStorage.setItem(RATINGS,JSON.stringify(ratings));
+      window.dispatchEvent(new Event("byteclub-progress-changed"));return true;}catch{return false;}
+  }
   function dateLabel(timestamp){
     if(!timestamp)return "";
     return new Date(timestamp).toLocaleDateString("en-GB",{day:"numeric",month:"short"});
@@ -118,5 +127,5 @@
     try{localStorage.removeItem(KEY);localStorage.removeItem(RATINGS);
       window.dispatchEvent(new Event("byteclub-progress-changed"));return true;}catch{return false;}
   }
-  window.ByteProgress={record,read,getSummary,recommend,topics,dailyTopic,confidence,clear,normalized,dateLabel};
+  window.ByteProgress={record,read,getSummary,recommend,topics,dailyTopic,confidence,setConfidence,clear,normalized,dateLabel};
 })();
