@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en-GB"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Byte Club student account: optional passwordless sign-in and cloud progress backup.">
+<meta name="theme-color" content="#171d3a">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="byte-account.css">
+<link rel="stylesheet" href="byte-coach-widget.css">
+<title>My Byte Club Account | Byte Club</title></head>
+<body data-page="account"><a class="skip-link" href="#main">Skip to student account</a>
+<header class="site-header"><div class="banner-wrap"><img class="banner-img" src="assets/byte-club-tech.svg"
+alt="Byte Club Computing done differently" width="1600" height="450"></div></header>
+<nav class="site-nav" aria-label="Main navigation"><div class="nav-inner">
+<a class="nav-brand" href="index.html"><img src="assets/byte-buddy.svg" alt="" width="26" height="26"><span>BYTE CLUB</span></a>
+<div class="nav-links"><a class="nav-link" href="index.html">Home</a><a class="nav-link" href="gcse.html">GCSE</a>
+<a class="nav-link" href="a-level.html">A Level</a><a class="nav-link" href="byte-blog.html">Byte Blog</a>
+<a class="nav-link" href="daily-byte.html">Daily Byte</a><a class="nav-link" href="my-byte-club.html">My Byte Club</a>
+<a class="nav-link" href="byte-break.html">Byte Break</a><a class="nav-link" href="byte-coach.html">Byte Coach</a></div>
+</div></nav>
+<main id="main" class="container account-page">
+<div class="breadcrumb"><a href="index.html">Home</a> / <a href="my-byte-club.html">My Byte Club</a> / Account</div>
+<section class="account-hero"><p class="overline">YOUR WORK / YOUR CHOICE</p>
+<h1>Keep your progress <em>with you.</em></h1>
+<p>Save your Computing revision between devices with a one-time email code.
+No separate Byte Club password to remember. Using an account is optional.</p></section>
+<div class="account-layout">
+<div class="account-main">
+<section id="account-disabled" class="account-card" hidden>
+<h2>Cloud accounts aren't available yet.</h2>
+<p>Registration is disabled while the school privacy review and secure service configuration are completed. You can still use all Byte Club revision activities without signing in.</p>
+<a href="my-byte-club.html" class="account-button">Continue revising as a guest ↗</a>
+</section>
+<section id="account-guest" class="account-card" hidden aria-labelledby="account-signin-title">
+<span class="account-eyebrow">OPTIONAL / PASSWORDLESS</span>
+<h2 id="account-signin-title">Sign in or create an account</h2>
+<p>Enter an email address you can access. We'll send a single-use verification code.</p>
+<form id="account-email-form">
+<label for="account-email">Email address</label>
+<input id="account-email" type="email" inputmode="email" autocomplete="email" required maxlength="254"
+placeholder="you@example.com">
+<label class="account-check"><input type="checkbox" id="account-consent" required>
+<span>I've read the <a href="byte-account-privacy.html">student account privacy notice</a>. I understand that email is used for sign-in and progress is stored in Supabase. If I'm under 16, I'll ask a parent, guardian or teacher before registering.</span></label>
+<div id="account-captcha" class="account-captcha" aria-label="Security verification"></div>
+<button type="submit" class="account-button" id="account-send">Email me a code</button>
+</form>
+<form id="account-code-form" hidden>
+<label for="account-code">Verification code from your email</label>
+<input type="text" id="account-code" inputmode="numeric" pattern="[0-9]{6,8}" autocomplete="one-time-code"
+placeholder="123456" maxlength="8" required>
+<button type="submit" class="account-button" id="account-verify">Verify and sign in</button>
+<p class="account-small">Codes expire. If necessary, request another after the email rate limit resets.</p>
+</form>
+</section>
+<section id="account-import" class="account-card" hidden>
+<span class="account-eyebrow">SHARED COMPUTER / IMPORTANT CHOICE</span>
+<h2>We found revision work on this browser.</h2>
+<p>This could be your earlier guest progress, or someone else's work on a shared device.
+<strong>Don't import another student's records into your account.</strong></p>
+<div class="account-actions"><button type="button" id="account-import-yes" class="account-button">Yes, import my work</button>
+<button type="button" id="account-import-no" class="account-button account-outline">No, use only my cloud progress</button></div>
+</section>
+<section id="account-signed" class="account-card" hidden>
+<span class="account-eyebrow">CONNECTED / STUDENT ACCOUNT</span>
+<h2>You're signed in.</h2>
+<p class="account-signed-email" id="account-email-display"></p>
+<p>Tracked answers, coding achievements, topic confidence and Daily Byte history can sync between devices.</p>
+<div class="account-actions"><button type="button" id="account-sync" class="account-button">Sync my progress now</button>
+<a class="account-button account-outline" href="my-byte-club.html">My revision dashboard ↗</a>
+<button type="button" id="account-signout" class="account-button account-outline">Sign out of this browser</button></div>
+<div class="account-separator"></div>
+<h3>Manage account data</h3>
+<p class="account-small">You can remove your saved progress without deleting your account, or permanently delete the account and all associated cloud progress.</p>
+<button type="button" id="account-clear-cloud" class="account-danger-outline">Delete all saved cloud progress</button>
+<form id="account-delete-form">
+<label for="account-delete-confirm">To delete your entire account, type DELETE:</label>
+<input id="account-delete-confirm" type="text" autocomplete="off" maxlength="6" placeholder="DELETE">
+<button type="submit" class="account-danger" id="account-delete-button" disabled>Delete my account permanently</button>
+</form>
+</section>
+<div role="status" aria-live="polite" class="account-status" id="account-status"></div>
+</div>
+<aside class="account-side">
+<div class="account-note"><h2>What will be saved?</h2>
+<ul><li>Which Computing topic you practised</li><li>Correct/incorrect quiz results</li>
+<li>Python challenge pass/fail outcomes</li><li>Topic confidence ratings</li>
+<li>Daily Byte scores and course preference</li></ul>
+<p><strong>Not uploaded:</strong> your written answers, actual code, AI chat messages, NEA/coursework drafts or personal profile information.</p></div>
+<div class="account-note account-note-secondary"><h2>On a shared computer?</h2>
+<p>Always sign out when finished. Account sessions are remembered in this browser; anyone using the same browser profile may access the account while you're signed in.</p>
+<p><a href="byte-account-privacy.html">Read how we use your data ↗</a></p></div>
+</aside></div>
+</main>
+<footer class="site-footer"><div class="container footer-inner"><p><strong>Byte Club</strong> / Computing done differently.</p><p>Creating Future Ready Students.</p></div></footer>
+<script defer src="byte-coach-syllabus.js"></script>
+<script defer src="byte-progress.js"></script>
+<script defer src="byte-account-config.js"></script>
+<script defer src="byte-accounts.js"></script>
+<script defer src="byte-account-page.js"></script>
+<script defer src="byte-coach-widget.js"></script>
+</body></html>
