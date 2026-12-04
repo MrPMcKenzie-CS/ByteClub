@@ -5,7 +5,7 @@
   const KEY="byteclub-progress-v1";
   const RATINGS="byteclub-coach-confidence-v1";
   const COURSES={"edexcel":"GCSE Edexcel","ocr":"GCSE OCR","aqa":"GCSE AQA","alevel":"OCR A Level"};
-  const SOURCES=["gcse-quiz","ocr-quiz","aqa-quiz","a-level-bank","a-level-check","daily-byte","python-lab"];
+  const SOURCES=["gcse-quiz","ocr-quiz","aqa-quiz","a-level-bank","a-level-check","daily-byte","python-lab","exam-practice"];
   const MAX_EVENTS=600;
   const syllabus=()=>window.BYTE_COACH_SYLLABUS||{};
   const normalized=(name)=>COURSES[name]||name;
@@ -19,16 +19,17 @@
     return {version:1,events:value.events.filter(x=>x&&typeof x==="object"&&
       typeof x.at==="number"&&x.at>oldest&&x.at<=Date.now()+86400000&&
       Object.prototype.hasOwnProperty.call(syllabus(),x.course)&&
-      ["question","coding"].includes(x.kind)&&
+      ["question","coding","written"].includes(x.kind)&&
       (x.topicId===""||validTopic(x.course,x.topicId))&&
       [0,1].includes(x.correct)).slice(-MAX_EVENTS)};
   }
   function save(data){try{localStorage.setItem(KEY,JSON.stringify(data));window.dispatchEvent(new Event("byteclub-progress-changed"));return true}catch{return false}}
   function record({course,topicId="",kind="question",correct,source}={}){
     const c=normalized(course),id=String(topicId||"");
-    if(!syllabus()[c]||!["question","coding"].includes(kind)||![true,false,1,0].includes(correct)||
+    if(!syllabus()[c]||!["question","coding","written"].includes(kind)||![true,false,1,0].includes(correct)||
       !SOURCES.includes(source)||id!==""&&!validTopic(c,id))return false;
     const data=read();
+    if(kind==="written"&&data.events.some(x=>x.course===c&&x.topicId===id&&x.kind==="written"&&x.source===source&&Date.now()-x.at<15000))return true;
     data.events.push({at:Date.now(),course:c,topicId:id,kind,correct:Number(correct),source});
     data.events=data.events.slice(-MAX_EVENTS);
     return save(data);
