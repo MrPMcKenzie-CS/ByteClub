@@ -19,7 +19,7 @@ The revision site remains usable for anyone as a guest.
 - `byte-progress.js`: stores **only** score/event metadata, now with stable random UUIDs for idempotent import.
 - `byte-accounts.js`: browser-side, opt-in Supabase SDK, verified-user auth, user-scoped sync and explicit guest import.
 - Supabase Auth: passwordless email **one-time numeric codes** (no Byte Club password), storing email privately in Supabase Auth.
-- Supabase Postgres with Row Level Security (RLS): stores event metadata, topic confidence, Daily Byte results, preferred course.
+- Supabase Postgres with Row Level Security (RLS): stores event metadata, topic confidence, self-marked topic completion, Daily Byte results, preferred course.
 - Supabase Edge Function `byteclub-delete-account`: **the only place where admin privileges are used**, to delete the caller's own verified account. Privileged keys never appear in the browser or GitHub.
 - Cloudflare Turnstile on OTP requests; existing Byte Coach Worker and AI remain separate and unchanged.
 - Local mode: still works with no account or network. No server request or external account library is loaded unless all configuration flags are enabled.
