@@ -45,9 +45,7 @@
      const exam=document.createElement("a");exam.dataset.coachMode="Exam practice";exam.textContent="Practise an exam answer ↗";
      row.append(explain,exam);banner.append(title,description,row);
    }
-   if(isLevel)spot.insertAdjacentElement("afterend",banner);
-   else if(spot.matches(".unit-hero,.ocr-hero,.gcse-heading"))spot.insertAdjacentElement("afterend",banner);
-   else spot.insertAdjacentElement("afterend",banner);
+   if(spot.nextElementSibling!==banner)spot.insertAdjacentElement("afterend",banner);
    banner.querySelectorAll("[data-coach-mode]").forEach(a=>{
      const href=urlFor(ctx,a.dataset.coachMode);
      if(a.getAttribute("href")!==href)a.setAttribute("href",href);
