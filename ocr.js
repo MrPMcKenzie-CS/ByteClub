@@ -68,6 +68,7 @@
  }
  function showMark(el,u){const i=state.exam[u.id].i,q=u.exam[i],answer=el.querySelector('#ocr-exam-response').value.trim(),panel=el.querySelector('#ocr-exam-marks');
   if(answer.length<5){panel.hidden=false;panel.innerHTML='<p>Write an answer first, even if it is only your first idea. Then compare with the mark points.</p>';return}
+  window.ByteProgress?.record({course:'GCSE OCR',topicId:String(u.id),kind:'written',correct:false,source:'exam-practice'});
   panel.hidden=false;panel.innerHTML=`<div class="mark-header"><strong>Self-mark: <span id="ocr-self-count">0</span>/${q.marks}</strong><span>STUDENT CHECKLIST · NOT AUTO-MARKED</span></div><p class="mark-caution">An examiner judges accuracy, context and alternative correct wording. Only tick each point if your written answer genuinely earns it.</p><div class="mark-grid">${q.points.map((p,i)=>`<label class="mark-point"><input type="checkbox" data-ocr-mark-check="${i}"><span><strong>Mark ${i+1}</strong> ${E(p)}</span></label>`).join('')}</div><div class="model-answer"><span>ONE POSSIBLE ANSWER</span>${q.model.includes('\n')?codeBlock(q.model):`<p>${E(q.model)}</p>`}</div><p class="mark-tip"><strong>Mr McK’s tip:</strong> ${E(q.tip)}</p>`;
   panel.querySelectorAll('[data-ocr-mark-check]').forEach(x=>x.addEventListener('change',()=>panel.querySelector('#ocr-self-count').textContent=panel.querySelectorAll('[data-ocr-mark-check]:checked').length));
  }
