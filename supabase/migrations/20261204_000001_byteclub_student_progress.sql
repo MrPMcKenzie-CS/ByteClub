@@ -77,10 +77,10 @@ alter table public.byteclub_daily_results enable row level security;
 alter table public.byteclub_student_settings enable row level security;
 
 -- Explicitly deny access to anonymous clients, even if schema grants change.
-revoke all on table public.byteclub_progress_events from public, anon;
-revoke all on table public.byteclub_topic_confidence from public, anon;
-revoke all on table public.byteclub_daily_results from public, anon;
-revoke all on table public.byteclub_student_settings from public, anon;
+revoke all on table public.byteclub_progress_events from public, anon, authenticated;
+revoke all on table public.byteclub_topic_confidence from public, anon, authenticated;
+revoke all on table public.byteclub_daily_results from public, anon, authenticated;
+revoke all on table public.byteclub_student_settings from public, anon, authenticated;
 
 grant select, insert, delete on table public.byteclub_progress_events to authenticated;
 grant select, insert, update, delete on table public.byteclub_topic_confidence to authenticated;
