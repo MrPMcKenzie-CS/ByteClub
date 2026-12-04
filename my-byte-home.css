@@ -9,3 +9,8 @@
 .mybyte-home-promo .mybyte-home-quick{font-size:.8rem;color:#415d75;font-weight:750}
 .mybyte-home-promo>.action-link{flex-shrink:0;text-align:center}
 @media(max-width:760px){.mybyte-home-promo{flex-direction:column;align-items:start;margin:10px 0 34px;padding:24px}}
+
+.mybyte-home-links{display:flex;align-items:center;justify-content:flex-end;gap:12px;flex-wrap:wrap;flex:none}
+.mybyte-home-login{font-size:.82rem;color:#244973;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.mybyte-home-login:hover{color:#15567e}
+@media(max-width:760px){.mybyte-home-links{justify-content:flex-start;flex-direction:column;align-items:start;width:100%}}
