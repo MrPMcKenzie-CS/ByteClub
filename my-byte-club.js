@@ -125,7 +125,18 @@
       const links=tag("div","","mybyte-topic-actions");
       links.append(anchor("Open topic ↗",topicHref(t.topicId)),
         anchor("Ask Byte Coach ↗",coachHref(t.topicId,"Quiz me")));
-      card.append(links);root.append(card);
+      card.append(links);
+      const conf=tag("div","","mybyte-confidence");
+      conf.append(tag("span","Your confidence (self-rating)","mybyte-conf-label"));
+      const options=tag("div","","mybyte-conf-options");
+      [["need","Need practice"],["developing","Getting there"],["confident","Confident"]].forEach(([id,label])=>{
+        const btn=tag("button",label);
+        btn.type="button";btn.dataset.mybyteTopic=t.topicId;btn.dataset.mybyteConfidence=id;
+        btn.setAttribute("aria-label",label+" with "+t.name);
+        btn.setAttribute("aria-pressed",String(t.level===id));
+        options.append(btn);
+      });
+      conf.append(options);card.append(conf);root.append(card);
     });
   }
   function render(){
@@ -147,6 +158,12 @@
     if(!filterOptions.includes(value))return;
     filter=value;updateFilters();renderTopics(progress.getSummary(selected));
   }));
+  byId("mybyte-topic-grid").addEventListener("click",event=>{
+    const btn=event.target.closest("button[data-mybyte-confidence]");
+    if(!btn)return;
+    const ok=progress.setConfidence(selected,btn.dataset.mybyteTopic,btn.dataset.mybyteConfidence);
+    if(!ok)text("mybyte-data-status","This browser could not save your topic confidence rating.");
+  });
   byId("mybyte-clear").addEventListener("click",()=>{
     if(!confirm("Clear tracked question results and Byte Coach confidence ratings stored on this device? Earlier Daily Byte scores and other quiz saves will remain."))return;
     const ok=progress.clear();
