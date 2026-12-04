@@ -19,24 +19,50 @@
   function setBusy(value) { busy=value; send.disabled = value || !configured; input.disabled = value || !configured; }
   function initTurnstile() {
     if (!configured || widget !== null || !window.turnstile) return;
-    widget = window.turnstile.render("#coach-turnstile", {
-      sitekey: cfg.turnstileSiteKey,
-      theme: "auto",
-      appearance: "always"
-    });
+    try {
+      widget = window.turnstile.render("#coach-turnstile", {
+        sitekey: cfg.turnstileSiteKey,
+        theme: "auto",
+        appearance: "always",
+        "error-callback": code => {
+          setStatus("Cloudflare security check error (" + String(code || "unknown") + "). Check that the widget allows mrpmckenzie-cs.github.io, or try another browser.");
+        },
+        "expired-callback": () => {
+          setStatus("The security verification expired. Please complete the check again.");
+        }
+      });
+      if (widget === null || widget === undefined) {
+        widget = null;
+        setStatus("Cloudflare security verification could not start. Please refresh the page.");
+      } else {
+        setStatus("Security check ready. Complete the verification if prompted, then ask your question.");
+      }
+    } catch {
+      setStatus("Cloudflare security verification could not start. Try refreshing the page or disabling script-blocking extensions.");
+    }
   }
+  // Cloudflare explicitly calls this when its security script has loaded.
+  // Define it before the deferred Turnstile script is executed.
+  window.byteCoachTurnstileLoaded = () => {
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initTurnstile, { once: true });
+    } else {
+      initTurnstile();
+    }
+  };
   if (!configured) {
     setup.hidden = false;
     setup.textContent = "Byte Coach is not connected yet. The site owner must configure the AI service and Turnstile keys.";
     setBusy(false);
   } else {
     setBusy(false);
-    // Turnstile loads asynchronously; initialize on its supported ready callback.
-    if (window.turnstile) window.turnstile.ready(initTurnstile);
-    else window.addEventListener("load", () => {
-      if (window.turnstile) window.turnstile.ready(initTurnstile);
-      else setStatus("Security verification did not load. Check your network settings.");
-    });
+    // Covers a cached script that became ready before our callback.
+    if (window.turnstile) initTurnstile();
+    window.setTimeout(() => {
+      if (widget === null) {
+        setStatus("Cloudflare security check did not load. Allow challenges.cloudflare.com, try without ad-blocking extensions, or test another network.");
+      }
+    }, 8000);
   }
   for (const btn of document.querySelectorAll("[data-coach-prompt]")) {
     btn.addEventListener("click", () => { input.value = btn.dataset.coachPrompt; input.focus(); });
