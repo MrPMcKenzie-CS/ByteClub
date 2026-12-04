@@ -93,3 +93,12 @@
 .mybyte-topic-grid{grid-template-columns:1fr}.mybyte-rec{padding:14px;grid-template-columns:32px 1fr}
 .mybyte-rec-num{width:30px;height:30px}}
 @media(prefers-reduced-motion:reduce){.mybyte-page *{scroll-behavior:auto!important}}
+
+/* Student's own confidence is a self-rating, distinct from quiz accuracy. */
+.mybyte-confidence{border-top:1px solid #ecf0f3;margin-top:13px;padding-top:11px}
+.mybyte-conf-label{display:block;font-size:.72rem;color:#627087;margin-bottom:7px}
+.mybyte-conf-options{display:flex;flex-wrap:wrap;gap:5px}
+.mybyte-conf-options button{font-size:.7rem;padding:6px 8px;border:1px solid #ced9e1;
+ border-radius:7px;background:#f6f9fc;color:#3c4f66;font-weight:700;line-height:1.3}
+.mybyte-conf-options button[aria-pressed="true"]{background:#1b7586;color:#fff;border-color:#1b7586}
+.mybyte-conf-options button:focus-visible{outline:3px solid #12b1c5;outline-offset:2px}
