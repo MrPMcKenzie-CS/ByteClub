@@ -23,7 +23,7 @@
    return {course,id,topic,activity,from:route};
  }
  function urlFor(ctx,mode){
-   const p=new URLSearchParams({course:ctx.course,topicId:ctx.id,mode,from:ctx.from});
+   const p=new URLSearchParams({course:ctx.course,topicId:ctx.id,mode,activity:ctx.activity||"learn",from:ctx.from});
    return "byte-coach.html?"+p.toString();
  }
  function update(){
