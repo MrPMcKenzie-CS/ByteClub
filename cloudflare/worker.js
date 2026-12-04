@@ -80,6 +80,7 @@ export default {
       const raw = await request.text();
       if (raw.length > 12000) return replyJson({ error: "Message too long." }, 413);
       body = JSON.parse(raw);
+      if(!body||typeof body!=="object"||Array.isArray(body))throw Error("Invalid request body");
     } catch {
       return replyJson({ error: "Invalid request." }, 400);
     }
@@ -106,6 +107,7 @@ export default {
 
     // Optional defence-in-depth. The Wrangler config provides this binding;
     // for dashboard-only deployment Turnstile remains mandatory.
+    if (!env.CHAT_LIMITER) return replyJson({error:"Byte Coach needs a rate-limiter binding before it can run."},503);
     if (env.CHAT_LIMITER) {
       const limit = await env.CHAT_LIMITER.limit({ key: ip || "unknown" });
       if (!limit.success) {
