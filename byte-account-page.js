@@ -72,7 +72,12 @@
     finally{busy(false);}
   });
   async function decide(yes){
-    if(loading)return;busy(true);
+    if(loading)return;
+    const message=yes
+      ?"Only import if these guest revision records belong to you. Import this browser's guest progress into your verified account?"
+      :"Cloud-only mode will CLEAR this browser's guest dashboard events and Daily Byte history. You can export your progress before proceeding. Continue?";
+    if(!confirm(message))return;
+    busy(true);
     try{await account.resolveImport(yes);}
     catch(e){notice(e.message||"Could not import progress. Please retry.");}
     finally{busy(false);}
