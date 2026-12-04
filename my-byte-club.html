@@ -27,7 +27,7 @@ src="assets/byte-club-tech.svg" alt="Byte Club: Computing done differently"></di
 <section class="mybyte-hero" aria-labelledby="mybyte-heading">
 <div><p class="overline">YOUR REVISION / YOUR PROGRESS</p><h1 id="mybyte-heading">Welcome to <em>My Byte Club.</em></h1>
 <p>See what you've practised, spot topics worth revisiting, and find your next activity. Every answer is another chance to improve.</p>
-<div class="mybyte-trust"><span aria-hidden="true">◈</span> No login. No personal details. Progress is stored in this browser only.</div></div>
+<div class="mybyte-trust"><span aria-hidden="true">◈</span> No account required. Choose optional email sign-in to save progress across devices.</div></div>
 <aside class="mybyte-course-panel">
 <label for="mybyte-course">Your Computer Science course</label>
 <select id="mybyte-course"><option value="GCSE Edexcel">GCSE · Pearson Edexcel 1CP2</option>
@@ -35,6 +35,11 @@ src="assets/byte-club-tech.svg" alt="Byte Club: Computing done differently"></di
 <option value="OCR A Level">A Level · OCR H446</option></select>
 <p id="mybyte-course-intro">Choose your course to personalise your suggestions.</p>
 </aside>
+</section>
+<section class="mybyte-account-strip" id="mybyte-account-strip" aria-label="Account and progress sync">
+<div><strong id="mybyte-account-label">Save your revision progress.</strong>
+<p id="mybyte-account-details">You can study as a guest or sign in with an email code when cloud accounts are enabled.</p></div>
+<a href="byte-account.html" class="mybyte-account-link" id="mybyte-account-action">Student account &amp; cloud saving ↗</a>
 </section>
 <section class="mybyte-overview" aria-label="Revision summary">
 <article class="mybyte-metric"><span>Correct answers</span><strong id="mybyte-correct">—</strong><small id="mybyte-accuracy">From recorded question attempts</small></article>
@@ -65,7 +70,7 @@ src="assets/byte-club-tech.svg" alt="Byte Club: Computing done differently"></di
 <section class="mybyte-care" aria-labelledby="mybyte-care-title"><h2 id="mybyte-care-title">Your progress, your device.</h2>
 <p>Question results and topic confidence are stored locally, not in student accounts. We don't store your answers or code in this dashboard.</p>
 <div class="mybyte-data-actions"><button id="mybyte-export" type="button">Export my progress</button><button id="mybyte-clear" type="button">Clear dashboard data</button></div>
-<p id="mybyte-data-status" role="status" class="mybyte-small">Clearing this dashboard also clears Byte Coach confidence ratings, but not earlier Daily Byte scores or other saved coursework.</p>
+<p id="mybyte-data-status" role="status" class="mybyte-small">Guest mode: clears only local dashboard scores and Byte Coach ratings. Signed-in students can manage cloud progress from their Account page. Saved coursework and code are never uploaded.</p>
 </section>
 </div>
 </section>
